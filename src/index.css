@@ -1,0 +1,2129 @@
+@import "tailwindcss";
+
+/* ─────────────────────────────────────────────────────────
+   Tailwind v4 theme — replaces tailwind.config.js
+   ───────────────────────────────────────────────────────── */
+@theme {
+  /* Colors */
+  --color-bg-primary:     #F9F3E9;
+  --color-bg-alt:         #EDE0CE;
+  --color-card:           #FCF9F1;
+  --color-heading:        #3F2318;
+  --color-secondary-text: #4A3218;
+  --color-body:           #424242;
+  --color-accent:         #AA5605;
+  --color-accent-dark:    #8D4503;
+  --color-orange:         #D7691B;
+  --color-border:         #E5D5C1;
+  --color-gold:           #C98A3D;
+
+  /* Typography */
+  --font-playfair: "Playfair Display", serif;
+  --font-poppins:  Poppins, sans-serif;
+
+  /* Shadows */
+  --shadow-luxury:    0 8px 32px rgba(170,86,5,0.15);
+  --shadow-luxury-lg: 0 20px 60px rgba(170,86,5,0.2);
+  --shadow-card:      0 4px 24px rgba(63,35,24,0.08);
+  --shadow-glass:     0 4px 30px rgba(63,35,24,0.1);
+  --shadow-glow:      0 0 30px rgba(215,105,27,0.4);
+
+  /* Animations */
+  --animate-float:       float 6s ease-in-out infinite;
+  --animate-float-delay: float 6s ease-in-out 2s infinite;
+  --animate-float-slow:  float 8s ease-in-out infinite;
+  --animate-spin-slow:   spin 30s linear infinite;
+  --animate-pulse-slow:  pulse 4s cubic-bezier(0.4,0,0.6,1) infinite;
+  --animate-twinkle:     twinkle 3s ease-in-out infinite;
+
+  /* Extra spacing */
+  --spacing-18:  4.5rem;
+  --spacing-22:  5.5rem;
+  --spacing-88:  22rem;
+  --spacing-100: 25rem;
+  --spacing-112: 28rem;
+  --spacing-128: 32rem;
+}
+
+
+/* ─────────────────────────────────────────────────────────
+   Keyframes
+   ───────────────────────────────────────────────────────── */
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-12px);
+  }
+}
+
+@keyframes twinkle {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+
+  50% {
+    opacity: 0.35;
+    transform: scale(0.75);
+  }
+}
+
+@keyframes zodiac-spin {
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes marquee-scroll {
+  0% {
+    transform: translateX(0);
+  }
+
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes hero-asset-float {
+  0%, 100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+@keyframes hero-card-float {
+  0%, 100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
+@keyframes hero-particle-drift {
+  0%, 100% {
+    opacity: 0.2;
+    transform: translateY(0);
+  }
+
+  50% {
+    opacity: 0.65;
+    transform: translateY(-8px);
+  }
+}
+
+
+/* Prevent horizontal scroll from any overflow */
+html,
+body {
+  max-width: 100vw;
+  overflow-x: hidden;
+}
+
+
+/* ─────────────────────────────────────────────────────────
+   Base
+   ───────────────────────────────────────────────────────── */
+
+@layer base {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    font-family: var(--font-poppins);
+    background-color: var(--color-bg-primary);
+    color: var(--color-body);
+    overflow-x: hidden;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: var(--font-playfair);
+    color: var(--color-heading);
+  }
+}
+
+/* =========================================================
+   PREMIUM ASTRO THEME SCROLLBAR
+   ========================================================= */
+
+/* Firefox */
+html {
+  scrollbar-width: thin;
+  scrollbar-color: #b96819 #f4eadc;
+}
+
+
+/* Chrome / Edge / Safari */
+html::-webkit-scrollbar {
+  width: 6px;
+}
+
+html::-webkit-scrollbar-track {
+  background: #f4eadc;
+}
+
+html::-webkit-scrollbar-thumb {
+  background: linear-gradient(
+    180deg,
+    #c98a3d 0%,
+    #aa5605 55%,
+    #8d4503 100%
+  );
+
+  border-radius: 999px;
+
+  border: 1px solid rgba(255, 248, 232, 0.45);
+}
+
+html::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(
+    180deg,
+    #d99a4c 0%,
+    #b85e0a 55%,
+    #974904 100%
+  );
+}
+
+
+/* =========================================================
+   OPTIONAL: VERY SMALL SCROLLBAR ON MOBILE
+   ========================================================= */
+
+@media (max-width: 639px) {
+
+  html::-webkit-scrollbar {
+    width: 4px;
+  }
+
+  html::-webkit-scrollbar-thumb {
+    border-width: 0.5px;
+  }
+
+}
+
+
+/* ─────────────────────────────────────────────────────────
+   Component layer
+   ───────────────────────────────────────────────────────── */
+
+@layer components {
+
+  /* Buttons */
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full font-semibold text-white text-sm tracking-wide transition-all duration-300;
+
+    font-family: var(--font-poppins);
+
+    background: linear-gradient(
+      90deg,
+      #8D4503,
+      #D7691B
+    );
+
+    box-shadow:
+      0 4px 20px rgba(170,86,5,0.35);
+  }
+
+  .btn-primary:hover {
+    box-shadow:
+      0 8px 30px rgba(215,105,27,0.5);
+
+    transform: translateY(-2px);
+  }
+
+  .btn-primary:active {
+    transform: translateY(0);
+  }
+
+
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full font-semibold text-sm tracking-wide border-2 transition-all duration-300;
+
+    font-family: var(--font-poppins);
+
+    border-color:
+      rgba(255,255,255,0.65);
+
+    color: #fff;
+  }
+
+  .btn-secondary:hover {
+    background-color:
+      rgba(255,255,255,0.14);
+
+    border-color: #fff;
+
+    transform: translateY(-2px);
+  }
+
+
+  .btn-outline-accent {
+    @apply inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full font-semibold text-sm tracking-wide border-2 transition-all duration-300;
+
+    font-family: var(--font-poppins);
+
+    border-color:
+      var(--color-accent);
+
+    color: var(--color-accent);
+  }
+
+  .btn-outline-accent:hover {
+    background-color:
+      var(--color-accent);
+
+    color: #fff;
+
+    transform: translateY(-2px);
+  }
+
+
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
+
+  /* Nav link with animated underline */
+
+  .nav-link {
+    @apply relative font-medium text-sm tracking-wide transition-all duration-300;
+
+    font-family: var(--font-poppins);
+  }
+
+  .nav-link::after {
+    content: '';
+
+    @apply absolute bottom-0 left-0 w-0 h-[1.5px] rounded-full transition-all duration-300;
+
+    background:
+      linear-gradient(
+        90deg,
+        #C98A3D,
+        #D7691B
+      );
+  }
+
+  .nav-link:hover::after,
+  .nav-link.active::after {
+    @apply w-full;
+  }
+
+
+  /* Floating badge card */
+
+  .floating-badge {
+    @apply flex items-center gap-2 px-4 py-2.5 rounded-2xl backdrop-blur-sm border;
+
+    background:
+      rgba(252,249,241,0.92);
+
+    border-color:
+      var(--color-border);
+
+    box-shadow:
+      var(--shadow-card);
+  }
+
+
+  /* Section tag pill */
+
+  .section-tag {
+    @apply inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs font-semibold tracking-widest uppercase;
+
+    font-family: var(--font-poppins);
+
+    background:
+      linear-gradient(
+        90deg,
+        rgba(141,69,3,0.10),
+        rgba(215,105,27,0.10)
+      );
+
+    color:
+      var(--color-accent);
+
+    border:
+      1px solid rgba(170,86,5,0.2);
+  }
+
+
+  /* Premium service / course card */
+
+  .premium-card {
+    @apply relative flex flex-col rounded-2xl transition-all duration-300 overflow-hidden;
+
+    background:
+      var(--color-card);
+
+    border:
+      1px solid var(--color-border);
+
+    box-shadow:
+      var(--shadow-card);
+  }
+
+  .premium-card:hover {
+    transform: translateY(-5px);
+
+    box-shadow:
+      var(--shadow-luxury);
+
+    border-color:
+      rgba(201,138,61,0.45);
+  }
+
+
+  /* Form input */
+
+  .form-input {
+    @apply w-full rounded-xl px-4 py-3 text-sm outline-none transition-all duration-300;
+
+    font-family: var(--font-poppins);
+
+    background:
+      rgba(255,255,255,0.6);
+
+    border:
+      1.5px solid var(--color-border);
+
+    color:
+      var(--color-heading);
+  }
+
+  .form-input::placeholder {
+    color:
+      rgba(74,50,24,0.4);
+  }
+
+  .form-input:focus {
+    border-color:
+      var(--color-gold);
+
+    background:
+      rgba(255,255,255,0.85);
+
+    box-shadow:
+      0 0 0 3px rgba(201,138,61,0.12);
+  }
+
+  .form-input:focus-visible {
+    outline:
+      2px solid var(--color-gold);
+
+    outline-offset:
+      2px;
+  }
+
+
+  /* Section heading pattern */
+
+  .section-heading {
+    @apply font-bold leading-tight;
+
+    font-family:
+      var(--font-playfair);
+
+    color:
+      var(--color-heading);
+  }
+
+
+  .accent-word {
+    background:
+      linear-gradient(
+        135deg,
+        #AA5605,
+        #D7691B
+      );
+
+    -webkit-background-clip:
+      text;
+
+    -webkit-text-fill-color:
+      transparent;
+
+    background-clip:
+      text;
+  }
+}
+
+
+/* ─────────────────────────────────────────────────────────
+   Hero noise texture (subtle)
+   ───────────────────────────────────────────────────────── */
+
+.hero-noise {
+  opacity: 0.035;
+
+  background-image:
+    url("data:image/svg+xml,%3Csvg viewBox='0 0 160 160' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.8'/%3E%3C/svg%3E");
+}
+
+
+/* ─────────────────────────────────────────────────────────
+   Hero
+   ───────────────────────────────────────────────────────── */
+
+
+/* =========================================================
+   HERO
+========================================================= */
+
+.hero-section {
+  position: relative;
+
+  min-height:
+    min(86vh, 780px);
+
+  background:
+    #6D3000;
+
+  overflow:
+    hidden;
+}
+
+
+/* =========================================================
+   HERO BACKGROUND
+========================================================= */
+
+.hero-background {
+  position: absolute;
+
+  inset: 0;
+
+  z-index: 0;
+
+  background:
+    radial-gradient(
+      circle at 70% 48%,
+      rgba(215, 105, 27, 0.58),
+      transparent 27%
+    ),
+    radial-gradient(
+      circle at 46% 72%,
+      rgba(170, 86, 5, 0.5),
+      transparent 40%
+    ),
+    linear-gradient(
+      116deg,
+      #4B1D00 0%,
+      #7B3500 52%,
+      #5A2500 100%
+    );
+}
+
+
+/* =========================================================
+   HERO VIGNETTE
+========================================================= */
+
+.hero-vignette {
+  position: absolute;
+
+  inset: 0;
+
+  z-index: 1;
+
+  pointer-events:
+    none;
+
+  background:
+    radial-gradient(
+      ellipse at center,
+      transparent 35%,
+      rgba(38, 14, 0, 0.48) 100%
+    );
+}
+
+
+/* =========================================================
+   ZODIAC WHEEL
+
+   IMPORTANT:
+   - The wheel stays inside .hero-visual.
+   - Desktop uses the Admin Panel values through CSS variables.
+   - Tablet/mobile use responsive positioning so the wheel
+     remains visually attached to the hero artwork.
+   - Only the wheel image rotates.
+========================================================= */
+
+.hero-wheel-static {
+  position: absolute;
+
+  /*
+    Values supplied by HeroSlide.jsx:
+
+    --wheel-size
+    --wheel-x
+    --wheel-y
+    --wheel-opacity
+  */
+
+  top:
+    var(--wheel-y, 50%);
+
+  left:
+    var(--wheel-x, 50%);
+
+  /*
+    Respect the Admin Panel size while keeping the wheel
+    responsive on different desktop widths.
+  */
+
+  width:
+    min(
+      var(--wheel-size, 850px),
+      38vw,
+      600px
+    );
+
+  aspect-ratio:
+    1 / 1;
+
+  display:
+    flex;
+
+  align-items:
+    center;
+
+  justify-content:
+    center;
+
+  transform:
+    translate(-50%, -50%);
+
+  z-index:
+    2;
+
+  pointer-events:
+    none;
+
+  overflow:
+    visible;
+}
+
+
+/* Only the wheel image rotates */
+
+.hero-wheel-image {
+  width:
+    100%;
+
+  height:
+    100%;
+
+  object-fit:
+    contain;
+
+  opacity:
+    var(--wheel-opacity, 0.55);
+
+  animation:
+    zodiac-spin 65s linear infinite;
+
+  transform-origin:
+    center center;
+
+  will-change:
+    transform;
+}
+
+
+/* =========================================================
+   HERO CONTENT
+========================================================= */
+
+.hero-swiper {
+  position:
+    relative;
+
+  z-index:
+    10;
+
+  width:
+    100%;
+
+  max-width:
+    1440px;
+
+  min-height:
+    min(86vh, 780px);
+
+  margin:
+    0 auto;
+}
+
+
+/* =========================================================
+   HERO SLIDE LAYOUT
+
+   DESKTOP DEFAULT
+
+   This is intentionally defined outside a media query.
+
+   Your previous CSS only defined .hero-slide-inner
+   between 640px and 1023px.
+
+   Therefore when the viewport crossed 1024px,
+   the grid disappeared and the layout broke.
+
+   Now desktop is the default layout.
+========================================================= */
+
+.hero-slide-inner {
+  position:
+    relative;
+
+  display:
+    grid;
+
+  grid-template-columns:
+    minmax(0, 55%)
+    minmax(0, 45%);
+
+  align-items:
+    center;
+
+  width:
+    100%;
+
+  min-height:
+    min(86vh, 780px);
+
+  gap:
+    0;
+
+  padding:
+    5.5rem 2rem 3.5rem;
+
+  overflow:
+    visible;
+}
+
+
+/* =========================================================
+   LEFT CONTENT
+========================================================= */
+
+.hero-copy {
+  position:
+    relative;
+
+  z-index:
+    30;
+
+  min-width:
+    0;
+
+  width:
+    100%;
+}
+
+.hero-heading {
+  max-width:
+    13ch;
+}
+
+.hero-copy p {
+  max-width:
+    530px;
+}
+
+
+/* =========================================================
+   RIGHT VISUAL
+========================================================= */
+
+.hero-visual {
+  position:
+    relative;
+
+  z-index:
+    10;
+
+  display:
+    flex;
+
+  align-items:
+    center;
+
+  justify-content:
+    center;
+
+  width:
+    100%;
+
+  min-width:
+    0;
+
+  height:
+    min(68vh, 620px);
+
+  min-height:
+    420px;
+
+  overflow:
+    visible;
+}
+
+
+/* =========================================================
+   CHARACTER / REPORT / BOOK
+========================================================= */
+
+.hero-main-image {
+  position:
+    relative;
+
+  z-index:
+    10;
+
+  width:
+    auto;
+
+  max-width:
+    92%;
+
+  max-height:
+    90%;
+
+  object-fit:
+    contain;
+
+  filter:
+    drop-shadow(
+      0 18px 25px rgba(34, 11, 0, 0.24)
+    );
+}
+
+.hero-character {
+  max-height:
+    88%;
+
+  max-width:
+    92%;
+}
+
+.hero-report {
+  max-height:
+    90%;
+
+  max-width:
+    96%;
+}
+
+.hero-book {
+  max-height:
+    70%;
+
+  max-width:
+    94%;
+}
+
+
+/* =========================================================
+   FLOATING CARDS
+========================================================= */
+
+.hero-floating-cards {
+  position:
+    absolute;
+
+  inset:
+    0;
+
+  z-index:
+    30;
+
+  pointer-events:
+    none;
+}
+
+.hero-floating-card {
+  position:
+    absolute;
+
+  display:
+    flex;
+
+  align-items:
+    center;
+
+  gap:
+    0.35rem;
+
+  width:
+    max-content;
+
+  max-width:
+    180px;
+
+  padding:
+    0.65rem 0.9rem;
+
+  white-space:
+    nowrap;
+
+  border:
+    1px solid rgba(201, 138, 61, 0.82);
+
+  border-radius:
+    0.75rem;
+
+  background:
+    rgba(255, 248, 232, 0.96);
+
+  color:
+    #4A3218;
+
+  box-shadow:
+    0 8px 22px rgba(40, 16, 0, 0.2);
+
+  z-index:
+    30;
+
+  pointer-events:
+    none;
+}
+
+.hero-card-value {
+  font-family:
+    var(--font-poppins);
+
+  font-size:
+    0.8rem;
+
+  font-weight:
+    600;
+
+  white-space:
+    nowrap;
+}
+
+.hero-card-label {
+  font-family:
+    var(--font-poppins);
+
+  font-size:
+    0.72rem;
+
+  font-weight:
+    500;
+
+  white-space:
+    nowrap;
+}
+
+
+
+
+/* =========================================================
+   DESKTOP — 1024px+
+========================================================= */
+
+@media (min-width: 1024px) {
+
+  .hero-section {
+    min-height:
+      min(86vh, 780px);
+  }
+
+  .hero-swiper {
+    min-height:
+      min(86vh, 780px);
+  }
+
+  .hero-slide-inner {
+    grid-template-columns:
+      minmax(0, 55%)
+      minmax(0, 45%);
+
+    min-height:
+      min(86vh, 780px);
+
+    padding:
+      5.5rem 2rem 3.5rem;
+  }
+
+  .hero-copy {
+    align-self:
+      center;
+  }
+
+  .hero-heading {
+    max-width:
+      13ch;
+  }
+
+  .hero-visual {
+    height:
+      min(68vh, 620px);
+
+    min-height:
+      420px;
+  }
+
+  .hero-main-image {
+    max-width:
+      92%;
+
+    max-height:
+      90%;
+  }
+
+
+  /* =====================================================
+     FLOATING CARDS
+
+     These are positioned relative to .hero-visual,
+     so they stay with the character/report/book.
+  ===================================================== */
+
+  .hero-floating-card-0 {
+    top:
+      8%;
+
+    left:
+      8%;
+  }
+
+  .hero-floating-card-1 {
+    top:
+      42%;
+
+    right:
+      2%;
+  }
+
+  .hero-floating-card-2 {
+    bottom:
+      8%;
+
+    left:
+      10%;
+  }
+}
+
+
+/* =========================================================
+   TABLET — 640px to 1023px
+========================================================= */
+
+@media (min-width: 640px) and (max-width: 1023px) {
+
+  .hero-section {
+    min-height:
+      700px;
+  }
+
+  .hero-swiper {
+    min-height:
+      700px;
+
+    max-width:
+      100%;
+  }
+
+  .hero-slide-inner {
+    position:
+      relative;
+
+    display:
+      grid;
+
+    grid-template-columns:
+      minmax(0, 48%)
+      minmax(0, 52%);
+
+    align-items:
+      center;
+
+    gap:
+      0.5rem;
+
+    width:
+      100%;
+
+    min-height:
+      700px;
+
+    padding:
+      5rem 2rem 3.5rem;
+
+    overflow:
+      visible;
+  }
+
+
+  /* =====================================================
+     LEFT CONTENT
+  ===================================================== */
+
+  .hero-copy {
+    position:
+      relative;
+
+    z-index:
+      30;
+
+    min-width:
+      0;
+
+    width:
+      100%;
+  }
+
+  .hero-heading {
+    max-width:
+      10ch;
+
+    font-size:
+      clamp(
+        2.2rem,
+        4.8vw,
+        3.5rem
+      );
+  }
+
+  .hero-copy p {
+    max-width:
+      400px;
+
+    font-size:
+      0.9rem;
+
+    line-height:
+      1.7;
+  }
+
+
+  /* =====================================================
+     RIGHT VISUAL
+  ===================================================== */
+
+  .hero-visual {
+    width:
+      100%;
+
+    height:
+      520px;
+
+    min-height:
+      0;
+
+    display:
+      flex;
+
+    align-items:
+      center;
+
+    justify-content:
+      center;
+
+    overflow:
+      visible;
+  }
+
+
+  /* =====================================================
+     STATIC WHEEL
+
+     Keep the wheel centered inside the visual column on
+     tablet so it stays attached to the hero artwork.
+  ===================================================== */
+
+  .hero-wheel-static {
+    top:
+      50%;
+
+    left:
+      50%;
+
+    width:
+      min(
+        var(--wheel-size, 850px),
+        36vw,
+        400px
+      );
+
+    transform:
+      translate(-50%, -50%);
+  }
+
+
+  /* =====================================================
+     CHARACTER
+  ===================================================== */
+
+  .hero-main-image {
+    max-width:
+      88%;
+
+    max-height:
+      82%;
+  }
+
+
+  /* =====================================================
+     FLOATING CARDS
+  ===================================================== */
+
+  .hero-floating-card {
+    max-width:
+      165px;
+
+    padding:
+      0.5rem 0.7rem;
+  }
+
+  .hero-card-value {
+    font-size:
+      0.72rem;
+  }
+
+  .hero-card-label {
+    font-size:
+      0.65rem;
+  }
+
+  .hero-floating-card-0 {
+    top:
+      6%;
+
+    left:
+      2%;
+  }
+
+  .hero-floating-card-1 {
+    top:
+      40%;
+
+    right:
+      -2%;
+  }
+
+  .hero-floating-card-2 {
+    bottom:
+      8%;
+
+    left:
+      4%;
+  }
+}
+
+
+/* =========================================================
+   MOBILE — below 640px
+========================================================= */
+
+@media (max-width: 639px) {
+
+  .hero-section {
+    min-height:
+      700px;
+  }
+
+  .hero-swiper {
+    min-height:
+      700px;
+
+    max-width:
+      100%;
+  }
+
+  .hero-slide-inner {
+    display:
+      flex;
+
+    flex-direction:
+      column;
+
+    align-items:
+      stretch;
+
+    gap:
+      0;
+
+    width:
+      100%;
+
+    min-height:
+      700px;
+
+    padding:
+      4.5rem 1.25rem 2.5rem;
+
+    overflow:
+      visible;
+  }
+
+  .hero-copy {
+    width:
+      100%;
+
+    max-width:
+      none;
+
+    align-items:
+      stretch;
+  }
+
+  .hero-eyebrow {
+    align-self:
+      flex-start;
+
+    margin-bottom:
+      0.6rem;
+
+    padding:
+      0.5rem 0.7rem;
+
+    font-size:
+      9px;
+
+    letter-spacing:
+      0.12em;
+  }
+
+  .hero-heading {
+    max-width:
+      none;
+
+    font-size:
+      clamp(
+        2.1rem,
+        12vw,
+        2.7rem
+      );
+
+    line-height:
+      1.08;
+  }
+
+  .hero-copy p {
+    margin-top:
+      0.75rem;
+
+    max-width:
+      32rem;
+
+    font-size:
+      14px;
+
+    line-height:
+      1.6;
+  }
+
+
+  /* =====================================================
+     BUTTONS
+
+     Keep them horizontal.
+  ===================================================== */
+
+  .hero-copy > div:last-child {
+    margin-top:
+      0.9rem;
+
+    gap:
+      0.6rem;
+  }
+
+  .hero-visual {
+    width:
+      100%;
+
+    height:
+      420px;
+
+    min-height:
+      0;
+
+    margin-top:
+      0.75rem;
+  }
+
+  .hero-character {
+    max-height:
+      95%;
+
+    max-width:
+      100%;
+  }
+
+  .hero-report {
+    max-height:
+      96%;
+
+    max-width:
+      100%;
+  }
+
+  .hero-book {
+    max-height:
+      82%;
+
+    max-width:
+      100%;
+  }
+
+  .hero-main-image {
+    max-width:
+      100%;
+
+    max-height:
+      100%;
+  }
+
+
+  /* =====================================================
+     STATIC WHEEL
+
+     On mobile the wheel is intentionally centered at the
+     bottom of the visual composition. This prevents the
+     Admin Panel desktop X/Y values from pushing the wheel
+     off-screen on phones.
+  ===================================================== */
+
+  .hero-wheel-static {
+    top:
+      auto;
+
+    left:
+      50%;
+
+    right:
+      auto;
+
+    bottom:
+      -2%;
+
+    width:
+      min(
+        var(--wheel-size, 850px),
+        88vw,
+        420px
+      );
+
+    transform:
+      translateX(-50%);
+  }
+
+  .hero-wheel-image {
+    animation-duration:
+      75s;
+  }
+
+
+  /* =====================================================
+     FLOATING CARDS
+  ===================================================== */
+
+  .hero-floating-card {
+    max-width:
+      135px;
+
+    padding:
+      0.45rem 0.6rem;
+
+    gap:
+      0.25rem;
+  }
+
+  .hero-card-value {
+    font-size:
+      0.68rem;
+  }
+
+  .hero-card-label {
+    font-size:
+      0.58rem;
+  }
+
+  .hero-floating-card-0 {
+    top:
+      20%;
+
+    left:
+      0;
+  }
+
+  .hero-floating-card-1 {
+    top:
+      40%;
+
+    right:
+      0;
+  }
+
+  .hero-floating-card-2 {
+    bottom:
+      5%;
+
+    left:
+      2%;
+  }
+}
+
+
+/* =========================================================
+   VERY SMALL MOBILE
+
+   Keep both buttons horizontal while reducing
+   padding slightly.
+========================================================= */
+
+@media (max-width: 420px) {
+
+  .hero-actions {
+    gap:
+      0.45rem;
+  }
+
+  .hero-action-button {
+    padding-left:
+      0.65rem;
+
+    padding-right:
+      0.65rem;
+
+    font-size:
+      8.5px;
+
+    letter-spacing:
+      0.01em;
+  }
+}
+
+
+/* =========================================================
+   REDUCED MOTION
+========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .hero-wheel-image,
+  .hero-floating-card {
+    animation:
+      none !important;
+  }
+}
+
+
+/* =========================================================
+   HERO ACTION BUTTONS
+========================================================= */
+
+.hero-actions {
+  display:
+    flex;
+
+  flex-direction:
+    row;
+
+  flex-wrap:
+    nowrap;
+
+  align-items:
+    center;
+
+  gap:
+    0.75rem;
+
+  width:
+    max-content;
+
+  max-width:
+    100%;
+}
+
+.hero-action-button {
+  flex:
+    0 0 auto;
+
+  min-width:
+    0;
+
+  white-space:
+    nowrap;
+}
+
+
+/* =========================================================
+   LARGE DESKTOP ALIGNMENT
+
+   IMPORTANT:
+
+   Do NOT use:
+
+       left: 69%;
+       left: 70%;
+
+   anymore.
+
+   The wheel now uses the centered max-width system
+   defined above, which prevents the wheel from drifting
+   away from the character on large screens.
+========================================================= */
+/* =========================================================
+   LARGE DESKTOP ALIGNMENT
+   Prevent wheel from drifting away from character.
+========================================================= */
+
+@keyframes kundli-wheel-spin {
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ================================================================
+   VIDEO FILTER TABS
+   Horizontal scrolling on small screens without visible scrollbar
+================================================================ */
+
+.videos-filter-scroll {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  -webkit-overflow-scrolling: touch;
+}
+
+.videos-filter-scroll::-webkit-scrollbar {
+  display: none;
+  width: 0;
+  height: 0;
+}
+
+
+
+/* =========================================================
+   FINAL HERO TYPOGRAPHY / RESPONSIVE OVERRIDES
+
+   These rules intentionally come LAST so they override the
+   earlier hero heading width/font-size rules without changing
+   the rest of the site's CSS architecture.
+========================================================= */
+
+/* ---------------------------------------------------------
+   HERO COPY
+--------------------------------------------------------- */
+.hero-copy {
+  position: relative;
+  z-index: 30;
+  width: 100%;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding-right: clamp(1rem, 2vw, 2.5rem);
+}
+
+/* ---------------------------------------------------------
+   EYEBROW
+--------------------------------------------------------- */
+.hero-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  max-width: 100%;
+  margin-bottom: 1.15rem;
+  padding: 0.55rem 0.9rem;
+  border: 1px solid rgba(221, 169, 69, 0.55);
+  border-radius: 0;
+  background: rgba(107, 46, 8, 0.20);
+  color: #F5D69A;
+  font-family: var(--font-poppins);
+  font-size: 9px;
+  font-weight: 600;
+  line-height: 1;
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  white-space: nowrap;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.08);
+  backdrop-filter: blur(4px);
+}
+
+/* ---------------------------------------------------------
+   HERO HEADING
+--------------------------------------------------------- */
+.hero-heading {
+  width: 100%;
+  max-width: 100% !important;
+  margin: 0;
+  font-family: var(--font-playfair);
+  font-size: clamp(2.75rem, 3.55vw, 3.75rem) !important;
+  font-weight: 600;
+  line-height: 1.02 !important;
+  letter-spacing: -0.035em;
+  color: #ffffff;
+  text-wrap: balance;
+  overflow-wrap: normal;
+  word-break: normal;
+}
+
+.hero-heading-main,
+.hero-heading-accent {
+  display: inline;
+}
+
+.hero-heading-accent {
+  color: #E4A23B;
+}
+
+/* ---------------------------------------------------------
+   HERO DESCRIPTION
+--------------------------------------------------------- */
+.hero-copy p,
+.hero-description {
+  width: 100%;
+  max-width: 600px !important;
+  margin-top: 1.25rem;
+  font-family: var(--font-poppins);
+  font-size: 14px;
+  line-height: 1.65;
+  color: rgba(255,255,255,0.82);
+}
+
+/* ---------------------------------------------------------
+   HERO ACTIONS
+--------------------------------------------------------- */
+.hero-actions {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 0.8rem;
+  width: max-content;
+  max-width: 100%;
+  margin-top: 1.5rem;
+}
+
+.hero-action-button {
+  position: relative;
+  display: inline-flex;
+  flex: 0 0 auto;
+  min-width: 0;
+  min-height: 43px;
+  align-items: center;
+  justify-content: center;
+  padding: 0.7rem 1.3rem;
+  border-radius: 1px;
+  font-family: var(--font-poppins);
+  font-size: 10px;
+  font-weight: 600;
+  line-height: 1;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  white-space: nowrap;
+  cursor: pointer;
+  overflow: hidden;
+  transition:
+    transform 300ms ease,
+    box-shadow 300ms ease,
+    border-color 300ms ease,
+    background 300ms ease;
+}
+
+.hero-primary-button {
+  border: 1px solid #F0C878;
+  background: linear-gradient(90deg, #C98A3D, #DDA945, #C98A3D);
+  color: #ffffff;
+  box-shadow: 0 5px 16px rgba(0,0,0,0.12);
+}
+
+.hero-primary-button:hover {
+  transform: translateY(-2px);
+  border-color: #F6D58C;
+  box-shadow: 0 9px 24px rgba(201,138,61,0.28);
+}
+
+.hero-secondary-button {
+  border: 1px solid rgba(221,169,69,0.65);
+  background: rgba(75,30,5,0.20);
+  color: #ffffff;
+  backdrop-filter: blur(4px);
+}
+
+.hero-secondary-button:hover {
+  transform: translateY(-2px);
+  border-color: #E8BC66;
+  background: rgba(221,169,69,0.10);
+  box-shadow: 0 8px 22px rgba(221,169,69,0.15);
+}
+
+/* ---------------------------------------------------------
+   LARGE DESKTOP — 1440px+
+--------------------------------------------------------- */
+@media (min-width: 1440px) {
+  .hero-copy {
+    padding-right: 3rem;
+  }
+
+  .hero-heading {
+    max-width: 100% !important;
+    font-size: clamp(3.2rem, 3.35vw, 3.75rem) !important;
+    line-height: 1.01 !important;
+  }
+
+  .hero-copy p,
+  .hero-description {
+    max-width: 610px !important;
+    font-size: 15px;
+  }
+
+  .hero-actions {
+    margin-top: 1.7rem;
+  }
+}
+
+/* ---------------------------------------------------------
+   NORMAL DESKTOP / LAPTOP — 1024px to 1439px
+--------------------------------------------------------- */
+@media (min-width: 1024px) and (max-width: 1439px) {
+  .hero-copy {
+    padding-right: 1.5rem;
+  }
+
+  .hero-heading {
+    max-width: 100% !important;
+    font-size: clamp(2.55rem, 4vw, 3.35rem) !important;
+    line-height: 1.03 !important;
+  }
+
+  .hero-copy p,
+  .hero-description {
+    max-width: 520px !important;
+    font-size: 13px;
+  }
+
+  .hero-actions {
+    margin-top: 1.35rem;
+  }
+}
+
+/* ---------------------------------------------------------
+   TABLET — 640px to 1023px
+--------------------------------------------------------- */
+@media (min-width: 640px) and (max-width: 1023px) {
+  .hero-copy {
+    width: 100%;
+    max-width: none;
+    padding-right: 1rem;
+  }
+
+  .hero-heading {
+    width: 100%;
+    max-width: none !important;
+    font-size: clamp(2rem, 4.3vw, 2.65rem) !important;
+    line-height: 1.04 !important;
+    letter-spacing: -0.03em;
+  }
+
+  .hero-eyebrow {
+    margin-bottom: 0.9rem;
+    padding: 0.5rem 0.75rem;
+    font-size: 8px;
+  }
+
+  .hero-copy p,
+  .hero-description {
+    width: 100%;
+    max-width: 100% !important;
+    margin-top: 1rem;
+    font-size: 11.5px;
+    line-height: 1.6;
+  }
+
+  .hero-actions {
+    margin-top: 1.2rem;
+    gap: 0.55rem;
+  }
+
+  .hero-action-button {
+    min-height: 40px;
+    padding: 0.65rem 0.9rem;
+    font-size: 8px;
+    letter-spacing: 0.04em;
+  }
+}
+
+/* ---------------------------------------------------------
+   SMALL TABLET — 640px to 767px
+--------------------------------------------------------- */
+@media (min-width: 640px) and (max-width: 767px) {
+  .hero-slide-inner {
+    grid-template-columns: minmax(0, 50%) minmax(0, 50%);
+  }
+
+  .hero-copy {
+    padding-right: 0.65rem;
+  }
+
+  .hero-heading {
+    font-size: clamp(1.85rem, 4.8vw, 2.25rem) !important;
+  }
+}
+
+/* ---------------------------------------------------------
+   MOBILE — BELOW 640px
+--------------------------------------------------------- */
+@media (max-width: 639px) {
+  .hero-copy {
+    width: 100%;
+    max-width: none;
+    padding-right: 0;
+  }
+
+  .hero-heading {
+    width: 100%;
+    max-width: none !important;
+    font-size: clamp(2rem, 9.5vw, 2.55rem) !important;
+    line-height: 1.04 !important;
+    letter-spacing: -0.035em;
+    text-wrap: balance;
+  }
+
+  .hero-copy p,
+  .hero-description {
+    width: 100%;
+    max-width: 100% !important;
+    margin-top: 0.8rem;
+    font-size: 13px;
+    line-height: 1.55;
+  }
+
+  .hero-actions {
+    width: max-content;
+    max-width: 100%;
+    margin-top: 1rem;
+    gap: 0.5rem;
+  }
+
+  .hero-action-button {
+    min-height: 40px;
+    padding: 0.65rem 0.8rem;
+    font-size: 8px;
+    letter-spacing: 0.02em;
+  }
+}
+
+/* ---------------------------------------------------------
+   VERY SMALL PHONES — BELOW 390px
+--------------------------------------------------------- */
+@media (max-width: 390px) {
+
+  /*
+    Keep the zodiac wheel comfortably inside very small
+    phone widths while still respecting the Admin size
+    as an upper limit.
+  */
+
+  .hero-wheel-static {
+    width:
+      min(
+        var(--wheel-size, 850px),
+        90vw,
+        350px
+      );
+
+    bottom:
+      -1%;
+  }
+
+  .hero-heading {
+    font-size: 1.9rem !important;
+    line-height: 1.04 !important;
+  }
+
+  .hero-copy p,
+  .hero-description {
+    font-size: 12px;
+  }
+
+  .hero-action-button {
+    padding-left: 0.65rem;
+    padding-right: 0.65rem;
+    font-size: 7.5px;
+  }
+}
+
+/* =========================================================
+   FINAL HERO VISUAL BALANCE
+
+   Keeps slides with floating cards and slides without cards
+   visually balanced without reserving the same large visual
+   height for both compositions.
+
+   Floating cards are absolutely positioned, so they do not
+   contribute to layout height. We use :has() only to tune
+   the visual composition around their presence.
+========================================================= */
+
+/* ---------------------------------------------------------
+   DESKTOP / LAPTOP — 1024px+
+--------------------------------------------------------- */
+@media (min-width: 1024px) {
+  .hero-visual {
+    height: min(63vh, 580px);
+    min-height: 380px;
+    transform: translateY(-2px);
+  }
+
+  /* Slides that contain floating badges need a little more
+     room so the badges never feel cramped. */
+  .hero-visual:has(.hero-floating-cards) {
+    height: min(66vh, 600px);
+  }
+
+  /* Slides without badges should not inherit the larger
+     composition height. The artwork becomes the visual anchor. */
+  .hero-visual:not(:has(.hero-floating-cards)) {
+    height: min(58vh, 525px);
+    min-height: 350px;
+  }
+
+  .hero-visual:not(:has(.hero-floating-cards)) .hero-main-image {
+    max-height: 96%;
+    transform: scale(1.045) translateY(1%);
+  }
+
+  .hero-visual:has(.hero-floating-cards) .hero-main-image {
+    max-height: 94%;
+  }
+
+  /* Bring pagination slightly closer to the actual hero
+     composition rather than leaving a large dead zone. */
+  .hero-pagination {
+    bottom: 34px !important;
+  }
+}
+
+/* ---------------------------------------------------------
+   TABLET — 640px to 1023px
+--------------------------------------------------------- */
+@media (min-width: 640px) and (max-width: 1023px) {
+  .hero-visual {
+    height: 460px;
+    min-height: 0;
+    transform: translateY(-4px);
+  }
+
+  .hero-visual:has(.hero-floating-cards) {
+    height: 500px;
+  }
+
+  .hero-visual:not(:has(.hero-floating-cards)) {
+    height: 420px;
+  }
+
+  .hero-visual:not(:has(.hero-floating-cards)) .hero-main-image {
+    max-height: 96%;
+    transform: scale(1.045) translateY(1%);
+  }
+
+  .hero-visual:has(.hero-floating-cards) .hero-main-image {
+    max-height: 92%;
+  }
+
+  .hero-pagination {
+    bottom: 31px !important;
+  }
+}
+
+/* ---------------------------------------------------------
+   MOBILE — BELOW 640px
+--------------------------------------------------------- */
+@media (max-width: 639px) {
+  .hero-visual {
+    height: 330px;
+    min-height: 0;
+    margin-top: 0.4rem;
+  }
+
+  .hero-visual:has(.hero-floating-cards) {
+    height: 350px;
+  }
+
+  .hero-visual:not(:has(.hero-floating-cards)) {
+    height: 305px;
+  }
+
+  .hero-visual:not(:has(.hero-floating-cards)) .hero-main-image {
+    max-height: 98%;
+    transform: scale(1.04) translateY(1%);
+  }
+
+  .hero-visual:has(.hero-floating-cards) .hero-main-image {
+    max-height: 94%;
+  }
+
+  .hero-pagination {
+    bottom: 25px !important;
+  }
+}
+
+/* ---------------------------------------------------------
+   VERY SMALL PHONES
+--------------------------------------------------------- */
+@media (max-width: 390px) {
+  .hero-visual {
+    height: 305px;
+  }
+
+  .hero-visual:has(.hero-floating-cards) {
+    height: 320px;
+  }
+
+  .hero-visual:not(:has(.hero-floating-cards)) {
+    height: 280px;
+  }
+
+  .hero-pagination {
+    bottom: 23px !important;
+  }
+}
+
+/* ---------------------------------------------------------
+   ACCESSIBILITY
+--------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  .hero-visual:not(:has(.hero-floating-cards)) .hero-main-image {
+    transform: none;
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "name": "mysoul-backend",
+  "version": "1.0.0",
+  "description": "MySoul Astrology Platform Backend",
+  "type": "module",
+  "main": "server.js",
+  "scripts": {
+    "dev": "nodemon server.js",
+    "start": "node server.js",
+    "seed:hero": "node seed/heroSeed.js",
+    "seed:hero-settings": "node seed/heroSettingsSeed.js",
+    "seed:admin": "node seed/adminSeed.js"
+  },
+  "dependencies": {
+    "bcryptjs": "^3.0.3",
+    "cookie-parser": "^1.4.7",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "jsonwebtoken": "^9.0.3",
+    "mongoose": "^8.9.5",
+    "multer": "^2.2.0"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.9"
+  }
+}
